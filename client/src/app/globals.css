@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FAF7F2; /* Luxury beach sand light base */
+  --foreground: #1E293B; /* Charcoal elegant text */
+  --font-outfit: 'Outfit', sans-serif;
+  --font-cairo: 'Cairo', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-outfit);
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-panel-gold {
+  background: rgba(244, 197, 66, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 197, 66, 0.2);
+}
+
+/* Dynamic Gradients */
+.bg-smt-gradient {
+  background: linear-gradient(135deg, #1D9BF0 0%, #0C2340 100%);
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #F4C542 0%, #E2B22E 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #1D9BF0 0%, #0C2340 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Summer Waves Micro-Animation */
+@keyframes wave {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+.wave-animation {
+  animation: wave 4s ease-in-out infinite;
+}
+
+/* RTL Support Helper for Arabic font Cairo */
+[dir="rtl"] {
+  font-family: var(--font-cairo);
+}
